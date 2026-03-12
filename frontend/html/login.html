@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football System Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-hero">
+      <p class="eyebrow">Role-Based Access</p>
+      <h1>Choose how you enter the football system.</h1>
+      <p class="hero-copy">Admins get full tournament control. Users get a clean viewer experience for fixtures, goals, and standings.</p>
+
+      <div class="login-role-grid">
+        <article class="login-role-card active" data-role-card="admin">
+          <span class="stat-label">Admin Login</span>
+          <strong>Command Center</strong>
+          <p>Create tournaments, manage teams and players, record goals, and oversee statistics.</p>
+        </article>
+        <article class="login-role-card" data-role-card="user">
+          <span class="stat-label">User Login</span>
+          <strong>Viewer Desk</strong>
+          <p>Browse live competition information in a read-only view built for spectators and analysts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="login-panel panel">
+      <div class="panel-heading">
+        <p class="eyebrow">Secure Entry</p>
+        <h4 id="loginTitle">Admin login</h4>
+        <p id="loginDescription">Sign in with admin credentials to access the management dashboard.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <input type="hidden" id="role" value="admin">
+
+        <label>
+          <span>Email</span>
+          <input type="email" id="email" placeholder="admin@football.com" required>
+        </label>
+
+        <label>
+          <span>Password</span>
+          <input type="password" id="password" placeholder="Enter password" required>
+        </label>
+
+        <button class="primary-button" type="submit" id="loginButton">Login as admin</button>
+      </form>
+
+      <div class="login-hints">
+        <div class="hint-card">
+          <span class="stat-label">Default Admin</span>
+          <strong>admin@football.com</strong>
+          <p>Password: <code>Admin@123</code></p>
+        </div>
+        <div class="hint-card">
+          <span class="stat-label">Default User</span>
+          <strong>user@football.com</strong>
+          <p>Password: <code>User@123</code></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="loginToast" class="toast" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

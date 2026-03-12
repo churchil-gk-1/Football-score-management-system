@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Tournament Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="viewer-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Matchday Viewer</p>
+        <h1>Football Live Desk</h1>
+        <p class="sidebar-copy">Follow tournaments, teams, fixtures, goals, and standings in a cleaner spectator view.</p>
+      </div>
+
+      <nav class="nav-list" aria-label="Viewer sections">
+        <button class="nav-button active" data-section="overview">Overview</button>
+        <button class="nav-button" data-section="tournaments">Tournaments</button>
+        <button class="nav-button" data-section="teams">Teams</button>
+        <button class="nav-button" data-section="matches">Matches</button>
+        <button class="nav-button" data-section="goals">Goals</button>
+        <button class="nav-button" data-section="stats">Statistics</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Viewer mode</span>
+        <a class="ghost-link" href="index.html">Open admin page</a>
+        <button class="secondary-button logout-button" id="logoutButton" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero viewer-hero">
+        <div>
+          <p class="eyebrow">Competition Tracker</p>
+          <h2>Stay on top of every fixture, goal, and leaderboard.</h2>
+          <p class="hero-copy">Browse the football system with a lighter read-only experience designed for viewers, analysts, and tournament followers.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary-button" data-jump="matches">Browse fixtures</button>
+          <button class="secondary-button" data-jump="stats">Open standings</button>
+        </div>
+      </section>
+
+      <section id="overview" class="section active">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h3>Competition snapshot</h3>
+          </div>
+          <button class="secondary-button" id="refreshViewerOverview">Refresh data</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card accent-gold">
+            <span class="stat-label">Tournaments</span>
+            <strong id="viewerOverviewTournaments">0</strong>
+            <p>Total competitions available</p>
+          </article>
+          <article class="stat-card accent-blue">
+            <span class="stat-label">Teams</span>
+            <strong id="viewerOverviewTeams">0</strong>
+            <p>Clubs tracked in the system</p>
+          </article>
+          <article class="stat-card accent-green">
+            <span class="stat-label">Matches</span>
+            <strong id="viewerOverviewMatches">0</strong>
+            <p>Fixtures on the calendar</p>
+          </article>
+          <article class="stat-card accent-red">
+            <span class="stat-label">Goals</span>
+            <strong id="viewerOverviewGoals">0</strong>
+            <p>Recorded goal events so far</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Upcoming and recent fixtures</h4>
+              <p>Quick view of the latest matches in the system</p>
+            </div>
+            <div id="viewerRecentMatches" class="list-stack"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Current top scorer</h4>
+              <p>Best finisher based on recorded goals</p>
+            </div>
+            <div id="viewerHighlight" class="score-card muted-card">
+              <span class="score-card-label">Player highlight</span>
+              <strong id="viewerHighlightText">Statistics will appear here after loading.</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="tournaments" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Read only</p>
+            <h3>Tournaments</h3>
+          </div>
+          <button class="secondary-button" id="reloadViewerTournaments">Reload</button>
+        </div>
+        <div class="panel">
+          <div id="viewerTournamentTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="teams" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Read only</p>
+            <h3>Teams</h3>
+          </div>
+          <button class="secondary-button" id="reloadViewerTeams">Reload</button>
+        </div>
+        <div class="panel">
+          <div id="viewerTeamTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="matches" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Read only</p>
+            <h3>Matches</h3>
+          </div>
+          <button class="secondary-button" id="reloadViewerMatches">Reload</button>
+        </div>
+        <div class="panel">
+          <div id="viewerMatchTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="goals" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Read only</p>
+            <h3>Goals</h3>
+          </div>
+          <button class="secondary-button" id="reloadViewerGoals">Reload</button>
+        </div>
+        <div class="panel">
+          <div id="viewerGoalTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="stats" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Read only</p>
+            <h3>Statistics</h3>
+          </div>
+          <button class="secondary-button" id="reloadViewerStats">Refresh stats</button>
+        </div>
+
+        <div class="dashboard-grid triple">
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Top scorers</h4>
+              <p>Goal leaderboard</p>
+            </div>
+            <div id="viewerScorersTableWrap" class="table-wrap compact-wrap"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Top assists</h4>
+              <p>Chance creators leaderboard</p>
+            </div>
+            <div id="viewerAssistsTableWrap" class="table-wrap compact-wrap"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Points table</h4>
+              <p>Competition standings</p>
+            </div>
+            <div id="viewerPointsTableWrap" class="table-wrap compact-wrap"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="viewerToast" class="toast" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="user.js"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Tournament Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Matchday Control</p>
+        <h1>Football System</h1>
+        <p class="sidebar-copy">Run tournaments, manage squads, track goals, and monitor results from one dashboard.</p>
+      </div>
+
+      <nav class="nav-list" aria-label="Dashboard sections">
+        <button class="nav-button active" data-section="overview">Overview</button>
+        <button class="nav-button" data-section="tournaments">Tournaments</button>
+        <button class="nav-button" data-section="teams">Teams</button>
+        <button class="nav-button" data-section="players">Players</button>
+        <button class="nav-button" data-section="matches">Matches</button>
+        <button class="nav-button" data-section="goals">Goals</button>
+        <button class="nav-button" data-section="stats">Statistics</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Admin mode</span>
+        <a class="ghost-link" href="user.html">Open viewer page</a>
+        <button class="secondary-button logout-button" id="logoutButton" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Tournament Operations</p>
+          <h2>Build a cleaner, faster football management workflow.</h2>
+          <p class="hero-copy">Track every tournament, squad, player, fixture, and goal with real-time summaries and a more polished matchday experience.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary-button" data-jump="matches">Schedule a match</button>
+          <button class="secondary-button" data-jump="stats">View leaderboards</button>
+        </div>
+      </section>
+
+      <section id="overview" class="section active">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h3>Competition snapshot</h3>
+          </div>
+          <button class="secondary-button" id="refreshOverview">Refresh data</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card accent-gold">
+            <span class="stat-label">Tournaments</span>
+            <strong id="overviewTournaments">0</strong>
+            <p>Active and archived competitions</p>
+          </article>
+          <article class="stat-card accent-blue">
+            <span class="stat-label">Teams</span>
+            <strong id="overviewTeams">0</strong>
+            <p>Clubs entered into tournaments</p>
+          </article>
+          <article class="stat-card accent-green">
+            <span class="stat-label">Players</span>
+            <strong id="overviewPlayers">0</strong>
+            <p>Registered squad members</p>
+          </article>
+          <article class="stat-card accent-red">
+            <span class="stat-label">Matches</span>
+            <strong id="overviewMatches">0</strong>
+            <p>Fixtures scheduled in the system</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Recent fixtures</h4>
+              <p>Latest scheduled matches at a glance</p>
+            </div>
+            <div id="recentMatches" class="list-stack"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Live score lookup</h4>
+              <p>Check the current score for any recorded match</p>
+            </div>
+            <div class="inline-form">
+              <select id="liveMatchSelect"></select>
+              <button class="primary-button" id="liveScoreButton">Check score</button>
+            </div>
+            <div id="liveScoreCard" class="score-card muted-card">
+              <span class="score-card-label">Live score</span>
+              <strong id="liveScore">Select a match to see the scoreline.</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="tournaments" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Manage competitions</p>
+            <h3>Tournaments</h3>
+          </div>
+          <button class="secondary-button" id="reloadTournaments">Reload</button>
+        </div>
+
+        <div class="panel">
+          <div class="form-grid">
+            <label>
+              <span>Tournament name</span>
+              <input type="text" id="tournamentName" placeholder="Champions Cup 2026">
+            </label>
+            <label>
+              <span>Start date</span>
+              <input type="date" id="startDate">
+            </label>
+            <label>
+              <span>End date</span>
+              <input type="date" id="endDate">
+            </label>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="createTournamentButton">Create tournament</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h4>All tournaments</h4>
+            <p>Organize seasons and cup competitions</p>
+          </div>
+          <div id="tournamentsTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="teams" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Club setup</p>
+            <h3>Teams</h3>
+          </div>
+          <button class="secondary-button" id="reloadTeams">Reload</button>
+        </div>
+
+        <div class="panel">
+          <div class="form-grid">
+            <label>
+              <span>Team name</span>
+              <input type="text" id="teamName" placeholder="Red Lions FC">
+            </label>
+            <label>
+              <span>Tournament</span>
+              <select id="tournamentSelect"></select>
+            </label>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="createTeamButton">Create team</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h4>Registered teams</h4>
+            <p>Every club currently available in the system</p>
+          </div>
+          <div id="teamsTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="players" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Squad management</p>
+            <h3>Players</h3>
+          </div>
+          <button class="secondary-button" id="reloadPlayers">Reload</button>
+        </div>
+
+        <div class="panel">
+          <div class="form-grid">
+            <label>
+              <span>Player name</span>
+              <input type="text" id="playerName" placeholder="Alex Morgan">
+            </label>
+            <label>
+              <span>Team</span>
+              <select id="teamSelect"></select>
+            </label>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="createPlayerButton">Add player</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h4>All players</h4>
+            <p>Squad members available for selection and stats</p>
+          </div>
+          <div id="playersTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="matches" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Fixture planning</p>
+            <h3>Matches</h3>
+          </div>
+          <button class="secondary-button" id="reloadMatches">Reload</button>
+        </div>
+
+        <div class="panel">
+          <div class="form-grid">
+            <label>
+              <span>Home team</span>
+              <select id="team1Select"></select>
+            </label>
+            <label>
+              <span>Away team</span>
+              <select id="team2Select"></select>
+            </label>
+            <label>
+              <span>Tournament</span>
+              <select id="matchTournamentSelect"></select>
+            </label>
+            <label>
+              <span>Match date</span>
+              <input type="date" id="matchDate">
+            </label>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="createMatchButton">Create match</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h4>Scheduled fixtures</h4>
+            <p>Use live score lookup in the overview for quick checks</p>
+          </div>
+          <div id="matchesTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="goals" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Event tracking</p>
+            <h3>Goals</h3>
+          </div>
+          <button class="secondary-button" id="reloadGoals">Reload</button>
+        </div>
+
+        <div class="panel">
+          <div class="form-grid">
+            <label>
+              <span>Match</span>
+              <select id="matchSelect"></select>
+            </label>
+            <label>
+              <span>Scorer</span>
+              <select id="scorerSelect"></select>
+            </label>
+            <label>
+              <span>Assist</span>
+              <select id="assistSelect"></select>
+            </label>
+            <label>
+              <span>Minute</span>
+              <input type="number" id="minute" min="1" max="130" placeholder="67">
+            </label>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="addGoalButton">Record goal</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h4>Goal log</h4>
+            <p>Every goal event across all matches</p>
+          </div>
+          <div id="goalsTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="stats" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Performance analytics</p>
+            <h3>Statistics</h3>
+          </div>
+          <button class="secondary-button" id="reloadStats">Refresh stats</button>
+        </div>
+
+        <div class="dashboard-grid triple">
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Top scorers</h4>
+              <p>Most productive finishers</p>
+            </div>
+            <div id="scorersTableWrap" class="table-wrap compact-wrap"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Top assists</h4>
+              <p>Best creators in the competition</p>
+            </div>
+            <div id="assistsTableWrap" class="table-wrap compact-wrap"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h4>Points table</h4>
+              <p>Current standings based on recorded results</p>
+            </div>
+            <div id="pointsTableWrap" class="table-wrap compact-wrap"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
